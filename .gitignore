@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 data/raw/orders.csv
 data/raw/*.zip
+
+.streamlit/secrets.toml
