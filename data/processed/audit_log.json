@@ -1,0 +1,45 @@
+{
+  "raw_rows": 340249,
+  "raw_status_counts": {
+    "DELIVERED": 321328,
+    "REFUNDED": 10128,
+    "CANCELLED": 8793
+  },
+  "q11_raw_utc_rows": 102224,
+  "raw_city_variants": {
+    "Bengaluru": 80300,
+    "Mumbai": 72839,
+    "Gurugram": 42640,
+    "Hyderabad": 42111,
+    "Bombay": 15687,
+    "mumbai": 15577,
+    "bengaluru ": 11624,
+    "Bangalore": 11578,
+    "BLR": 11501,
+    "Gurgaon": 9228,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "Hyd": 9035
+  },
+  "city_rows_fixed": 102359,
+  "raw_midnight_to_4am_naive_rows": 31298,
+  "ist_midnight_to_4am_rows_all_raw": 34000,
+  "exact_dups_raw": 1133,
+  "q10_dup_order_id_rows_removed": 3702,
+  "dup_order_id_if_test_removed_first": 3685,
+  "rows_after_dedup": 336547,
+  "raw_test_rows": 917,
+  "test_rows_removed_after_dedup": 900,
+  "rows_after_test_removal": 335647,
+  "status_counts_after_dedup_and_test": {
+    "DELIVERED": 316981,
+    "REFUNDED": 10005,
+    "CANCELLED": 8661
+  },
+  "refund_rows_linked": 10005,
+  "cancelled_rows_excluded": 8661,
+  "q1_delivered_orders_clean": 316981,
+  "total_store_nights": 896,
+  "zero_order_store_nights": 0,
+  "total_night_store_cost_inr": 2060800.0
+}

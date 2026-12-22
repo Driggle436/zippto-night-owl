@@ -1,0 +1,20 @@
+{
+  "n_free_delivery": 21098,
+  "n_control": 20902,
+  "srm_chi2": 0.9147,
+  "srm_p_value": 0.3389,
+  "srm_passed": true,
+  "city_balance_chi2": 2.4062,
+  "city_balance_p_value": 0.4925,
+  "pre_orders_fd_mean": 3.4076,
+  "pre_orders_ct_mean": 3.4141,
+  "pre_orders_p_value": 0.8257,
+  "pre_gmv_fd_mean": 1961.78,
+  "pre_gmv_ct_mean": 1972.91,
+  "pre_gmv_p_value": 0.5337,
+  "compliance_fd_zero_fee_pct": 100.0,
+  "compliance_ct_25_fee_pct": 100.0,
+  "novelty_lift_slope_pct_per_week": -4.26,
+  "novelty_lift_trend_p_value": 0.0022,
+  "novelty_lift_r2": 0.8145
+}
