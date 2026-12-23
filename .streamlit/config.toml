@@ -1,0 +1,8 @@
+[theme]
+primaryColor = "#1d4ed8"
+
+[server]
+maxUploadSize = 1
+
+[client]
+showErrorDetails = "none"

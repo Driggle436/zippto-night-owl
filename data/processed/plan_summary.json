@@ -1,0 +1,16 @@
+{
+  "bm_plan_8w_cm_ctrl_inr": 69344.45,
+  "bm_plan_8w_cm_w16_inr": 125006.11,
+  "bm_plan_boot_ci95_low_inr": 24702.84,
+  "bm_plan_boot_ci95_high_inr": 116308.91,
+  "bm_plan_prob_profitable_pct": 100.0,
+  "bm_plan_breakeven_drop_buffer_pct": 6.31,
+  "bm_plan_breakeven_demand_kept_pct": 93.7,
+  "proposal_599_already_qualifying_pct": 23.1,
+  "proposal_599_giveaway_per_ord_inr": 5.78,
+  "proposal_599_small_basket_mean_inr": 377.8,
+  "proposal_599_gain_per_lifted_inr": 23.66,
+  "proposal_599_breakeven_upsell_pct": 31.8,
+  "proposal_refund_gmv_saved_8w_inr": 126626.0,
+  "proposal_refund_margin_saved_8w_inr": 27858.0
+}

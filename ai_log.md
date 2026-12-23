@@ -1,0 +1,29 @@
+# M7: AI Judgment & Verification Log
+
+## 1. Where AI Helped Most
+- **Pipeline scaffolding & DuckDB SQL:** Accelerated boilerplate for mixed UTC/IST timezone conversion (`Asia/Kolkata` -> naive IST wall-clock Parquet), multi-CTE DuckDB SQL queries (`sql/answers_12.sql`), Statsmodels Holt-Winters holdout loops, and Plotly waterfall/forest/heatmap layouts.
+- **Dashboard & security engineering:** Helped design the 6-tab Streamlit dashboard and harden the Bonus #3 "Ask the Data" tab with read-only DuckDB cursor controls, retry/fallback model handling, and number-grounding checks.
+
+## 2. How Every AI Output Was Independently Verified
+- **Runtime assertions (`scripts/01_clean_data.py`, `scripts/02_unit_economics.py`):** Verified 0 unmapped city variants, 100% city agreement with `stores.csv` and `riders.csv`, 100% `-R` refund linkage to clean `DELIVERED` orders, 0 delivered orders in closed hours (`04–05 IST`), and exact fixed-cost reconciliation (`sum(alloc_store_cost) == ₹20,60,800`).
+- **Dual-engine parity:** Computed headline metrics and Q1–Q12 in both Pandas and DuckDB SQL, then verified exact parity against live Streamlit Tab 1 filtered KPIs (`29,343` night orders, `₹475.08` AOV, `-₹21.52` CM/order, `85.72%` repeat rate, `80.31%` on-time %).
+- **Automated check suite (`tests/test_checks.py`):** 10 reproducible checks validating the cleaning funnel, fixed-cost totals, all 12 SQL outputs, 42,000-customer counterfactual parity, CUPED total margin, forecast benchmarks, SQL sandbox blocks, and zero leaked API keys.
+
+## 3. Concrete AI Mistakes Caught & Fixed
+1. **Overstated Mumbai profitability & swapped simulator weights (Strategy):**
+   - *Mistake:* An early draft compared blended 8-week store-night density (Bengaluru `44.96`, Mumbai `40.06`) directly against the ₹25 control break-even (`37.11`) and called Mumbai "comfortably profitable." A draft simulator also swapped arm counts in the blended demand formula (`0.6501 * 21098 + 0.7467 * 20902`).
+   - *Fix:* Computed exact city-level control-arm counterfactuals directly from raw data with 2,000 customer-level bootstrap resamples. Under 8-week control elasticity at ₹25, Mumbai drops to `36.70` orders/store-night (`-₹0.74`/order; profitable in only `36.8%` of resamples), turning positive (`+₹3.97`/order) only under Week 16 post-novelty density. Changed Mumbai's CFO recommendation from "keep open" to a **4-week monitored trial**.
+2. **Simulator dropped 1,666 zero-order assigned customers (Parity Bug):**
+   - *Mistake:* The first version of `app.py` inferred customer city from `orders_clean`, silently dropping `1,666` assigned users who never placed a delivered order. That made the dashboard report `₹73,195` for the Bengaluru + Mumbai ₹25 plan instead of the true `₹69,344`.
+   - *Fix:* Mapped all `42,000` assigned users to `data/raw/customers.csv` in `scripts/02_unit_economics.py`, saved `city_counterfactuals.parquet`, and enforced `n_control + n_free_delivery == 42000` in `tests/test_checks.py`.
+3. **Exploding `% lift` & overstated halo conclusion (Statistics):**
+   - *Mistake:* Passing Difference-in-Differences daytime changes near zero (`+0.0464` vs `+0.0072` orders; `+₹29.56` vs `-₹8.97` GMV) into a generic `% lift` helper produced meaningless `+545.9%` and `-429.7%` lifts. Furthermore, calling the daytime halo "completely refuted" ignored that Day GMV DiD (`+₹38.53`, `p = 0.0184`) passes Benjamini-Hochberg (`p = 0.034`) even though it fails Bonferroni.
+   - *Fix:* Switched DiD metrics to absolute differences with 95% CIs, reported both Bonferroni and BH adjusted p-values, labelled Day GMV as **unresolved**, and resolved the business question with CUPED-adjusted **Day + Night total variable margin** (`-₹6.26/user`, `p = 0.0213`). Also reported the arm-size-adjusted waiver cost (`₹2,63,248`) alongside the raw total difference (`₹2,55,349`).
+4. **DuckDB memory-bomb bypass, missing-secrets crash & hanging Gemini calls (Engineering):**
+   - *Mistake:* DuckDB's `SET memory_limit='512MB'` did not stop `SELECT repeat('a', 2000000000)` from crashing the process; accessing `st.secrets` crashed when no `secrets.toml` existed; and an unconfigured Gemini client hung indefinitely during `503 UNAVAILABLE` spikes.
+   - *Fix:* Added `BLOCKED_SQL_PATTERN` (blocking `repeat`, `range`, `generate_series`, `read_*`, `pragma`, `recursive`), wrapped secrets in `get_secret()`, added a 25-second HTTP timeout with retry + Flash model fallback (`gemini-3.5-flash-lite` -> `gemini-3.8-flash` -> `gemini-3.6-flash`), and added a number-grounding check on AI summary sentences.
+5. **Over-claimed novelty & forecast precision (Analytical Rigor):**
+   - *Mistake:* Earlier text described weekly lift as decaying "monotonically to zero" (Weeks 12 and 14 tick up slightly, and a single week has 80% power only for `±10.7%` lift) and compared Holt-Winters only against Seasonal Naive.
+   - *Fix:* Added an MDE power table, empirical SUTVA check (`p = 0.89` across store-night volume vs. delivery minutes), weekday seasonality ANOVA (`p = 0.63`), and a plain 14-day rolling-mean benchmark—honestly reporting that the simpler 14-day mean (`2.94%` MAPE, `14,210` orders) slightly edges out Damped Holt-Winters (`3.12%` MAPE, `14,157` orders).
+6. **Dedup/test ordering & cloud deployment hygiene:**
+   - Documented both `3,702` (dedup-first, matching Q10) and `3,685` (test-first) due to 17 overlapping duplicate test rows; precomputed `alloc_store_cost` in `01_clean_data.py` to avoid copying 317k rows in Streamlit RAM; replaced deprecated `use_container_width=True` with `width="stretch"`; and saved `requirements.txt` as clean ASCII without a Windows UTF-8 BOM.

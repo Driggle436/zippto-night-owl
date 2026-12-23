@@ -14,7 +14,14 @@
   "pre_gmv_p_value": 0.5337,
   "compliance_fd_zero_fee_pct": 100.0,
   "compliance_ct_25_fee_pct": 100.0,
+  "waiver_cost_raw_inr": 255349.41,
+  "waiver_cost_size_adjusted_inr": 263247.9,
+  "sutva_ctrl_w9_deliv_min": 12.53,
+  "sutva_ctrl_w16_deliv_min": 12.6,
+  "sutva_sn_volume_deliv_r": 0.0046,
+  "sutva_sn_volume_deliv_p": 0.8909,
   "novelty_lift_slope_pct_per_week": -4.26,
   "novelty_lift_trend_p_value": 0.0022,
-  "novelty_lift_r2": 0.8145
+  "novelty_lift_r2": 0.8145,
+  "weekday_seasonality_anova_p": 0.6254
 }
