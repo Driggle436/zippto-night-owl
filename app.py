@@ -238,14 +238,55 @@ sel_groups = st.sidebar.multiselect(
 # ----------------------------------------------------------------------
 # Header
 # ----------------------------------------------------------------------
-st.title("🦉 Zippto Night Owl: Are Late-Night Orders Making or Losing Money?")
-st.markdown(
-    "**Verdict:** End the free-delivery waiver immediately (reinstate ₹25 fee), keep **Bengaluru** open, "
-    "put **Mumbai** on a 4-week retention trial, and pause **Gurugram & Hyderabad** nights. "
-    "Night orders earn **₹48.71** before store cost (**₹61.99** control vs **₹37.26** free delivery) "
-    "but lose **₹21.52/order** (**₹6,31,513** in 8 weeks) after ₹2,300/store-night fixed costs. "
-    "Estimated 8-week result under the 2-city ₹25 plan: **+₹69,344** (8-week control rate) to **+₹1,25,006** (Week 16 rate)."
-)
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap');
+.stApp, .stApp p, .stApp label {font-family:'IBM Plex Sans',sans-serif;}
+.stApp h1,.stApp h2,.stApp h3 {font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.01em;}
+.block-container {padding-top:3.5rem;max-width:1360px;}
+.hero {background:#1B1F4A;border-radius:16px;padding:2rem 2.25rem;border-bottom:5px solid #F2B544;}
+.stApp .hero h1 {color:#fff;font-size:2.2rem;line-height:1.15;padding:0;}
+.stApp .hero p {color:#FFD27A;font-size:1.1rem;font-weight:600;margin:.8rem 0 0;max-width:80ch;}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1rem 0 1.4rem;}
+.card {background:#fff;border:1px solid #E1E4F2;border-radius:12px;padding:1rem 1.2rem;}
+.stApp .card b {display:block;font-size:1.7rem;color:#1B1F4A;}
+.stApp .card b.loss {color:#B4233C;}
+.stApp .card b.gain {color:#16794C;}
+.card span {color:#565B7E;font-size:.9rem;}
+[data-testid="stMetric"] {background:#fff;border:1px solid #E1E4F2;border-top:3px solid #3B4CCA;border-radius:10px;padding:.8rem .9rem;}
+[data-testid="stMetricValue"] {font-size:1.45rem;font-weight:600;}
+[data-testid="stSidebar"] {border-right:1px solid #E1E4F2;}
+.stTabs [data-baseweb="tab-list"] {gap:1.5rem;border-bottom:1px solid #E1E4F2;}
+.stTabs [data-baseweb="tab"] {font-weight:600;}
+.hero {position:relative;overflow:hidden;background:linear-gradient(120deg,#12163A,#1B1F4A,#2E3478,#1B1F4A);background-size:300% 300%;animation:sky 16s ease infinite,rise .7s ease both;}
+.hero::before {content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#FFD27A 1px,transparent 1.6px);background-size:97px 71px,151px 113px;background-position:13px 9px,61px 47px;animation:twinkle 3.5s ease-in-out infinite alternate;}
+.hero h1,.hero p {position:relative;}
+.card {animation:rise .6s ease backwards;transition:transform .2s,box-shadow .2s;}
+.card:nth-child(2) {animation-delay:.12s;}
+.card:nth-child(3) {animation-delay:.24s;}
+.card:nth-child(4) {animation-delay:.36s;}
+.card:hover,[data-testid="stMetric"]:hover {transform:translateY(-4px);box-shadow:0 10px 24px rgba(27,31,74,.14);}
+[data-testid="stMetric"] {animation:rise .5s ease backwards;transition:transform .2s,box-shadow .2s;}
+[data-testid="stPlotlyChart"],[data-testid="stDataFrame"] {animation:fade .8s ease both;}
+.stButton button {transition:transform .15s,box-shadow .15s;}
+.stButton button:hover {transform:translateY(-2px);box-shadow:0 6px 14px rgba(59,76,202,.25);}
+@keyframes rise {from {opacity:0;transform:translateY(16px);} to {opacity:1;transform:none;}}
+@keyframes fade {from {opacity:0;} to {opacity:1;}}
+@keyframes sky {0%,100% {background-position:0% 50%;} 50% {background-position:100% 50%;}}
+@keyframes twinkle {from {opacity:.15;} to {opacity:.6;}}
+@media (prefers-reduced-motion:reduce) {.stApp *,.stApp *::before {animation:none !important;transition:none !important;}}
+</style>
+<div class="hero">
+<h1>🦉 Zippto Night Owl: are late-night orders making or losing money?</h1>
+<p>Reinstate the ₹25 fee, keep Bengaluru open, trial Mumbai for 4 weeks, and pause Gurugram and Hyderabad nights.</p>
+</div>
+<div class="cards">
+<div class="card"><b class="loss">−₹21.52</b><span>Night margin per order today</span></div>
+<div class="card"><b class="loss">−₹6,31,513</b><span>Night result over 8 weeks</span></div>
+<div class="card"><b>₹61.99 vs ₹37.26</b><span>Margin before store cost: ₹25 fee vs free delivery</span></div>
+<div class="card"><b class="gain">+₹69,344 to +₹1,25,006</b><span>Estimated 8 weeks, two-city ₹25 plan</span></div>
+</div>
+""", unsafe_allow_html=True)
 
 tabs = st.tabs(
     [

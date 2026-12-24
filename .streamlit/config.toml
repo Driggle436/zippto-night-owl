@@ -1,5 +1,10 @@
 [theme]
-primaryColor = "#1d4ed8"
+base = "light"
+primaryColor = "#3B4CCA"
+backgroundColor = "#F7F8FC"
+secondaryBackgroundColor = "#ECEEF8"
+textColor = "#1B1F4A"
+chartCategoricalColors = ["#3B4CCA", "#F2B544", "#16794C", "#B4233C", "#8B93E8"]
 
 [server]
 maxUploadSize = 1
